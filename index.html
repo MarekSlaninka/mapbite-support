@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapbite — Support & Privacy</title>
+<meta name="description" content="Support and Privacy Policy for Mapbite — your personal food map for saving restaurants, cafes, and bars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-deep: #0A1224;
+    --bg-mid: #0F1B2D;
+    --coral: #FF6B45;
+    --coral-soft: #FF8A5C;
+    --teal: #2DD4BF;
+    --gold: #FFD700;
+    --glass-bg: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --glass-border-strong: rgba(255,255,255,0.14);
+    --text-primary: rgba(255,255,255,0.92);
+    --text-secondary: rgba(255,255,255,0.55);
+    --text-muted: rgba(255,255,255,0.3);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ---- Animated background ---- */
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bg-canvas::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -20%;
+    width: 80vw;
+    height: 80vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,69,0.08) 0%, transparent 70%);
+    animation: float1 20s ease-in-out infinite;
+  }
+  .bg-canvas::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    right: -15%;
+    width: 70vw;
+    height: 70vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,212,191,0.06) 0%, transparent 70%);
+    animation: float2 25s ease-in-out infinite;
+  }
+  @keyframes float1 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(5vw, 8vh); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-6vw, -5vh); }
+  }
+
+  /* ---- Grid lines (subtle map feel) ---- */
+  .grid-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+
+  /* ---- Layout ---- */
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---- Nav ---- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(10,18,36,0.75);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 16px 24px;
+    margin: 0 -24px;
+  }
+  .nav-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-primary);
+  }
+  .nav-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--coral-soft), var(--coral));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .nav-name {
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.3px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 8px;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 10px;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  .nav-links a:hover {
+    color: var(--text-primary);
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    text-align: center;
+    padding: 100px 0 60px;
+  }
+  .hero-icon {
+    width: 88px;
+    height: 88px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--coral-soft), var(--coral), #E8453C);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin: 0 auto 28px;
+    box-shadow: 0 12px 40px rgba(255,107,69,0.25);
+    animation: heroIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 52px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    animation: heroIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--coral-soft), var(--coral));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--text-secondary);
+    max-width: 480px;
+    margin: 0 auto;
+    animation: heroIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- Glass Card ---- */
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: relative;
+    overflow: hidden;
+  }
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  }
+
+  /* ---- Section Titles ---- */
+  .section-anchor {
+    scroll-margin-top: 80px;
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--coral);
+    margin-bottom: 12px;
+  }
+  .section-label .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--coral);
+  }
+  .glass-card h2 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+  }
+  .glass-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 28px 0 10px;
+    color: var(--text-primary);
+  }
+  .glass-card h3:first-of-type {
+    margin-top: 8px;
+  }
+  .glass-card p, .glass-card li {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  .glass-card p + p {
+    margin-top: 14px;
+  }
+  .glass-card ul {
+    list-style: none;
+    margin: 12px 0;
+  }
+  .glass-card li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+  }
+  .glass-card li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--coral);
+    opacity: 0.6;
+  }
+  .glass-card a {
+    color: var(--coral);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,107,69,0.3);
+    transition: border-color 0.2s;
+  }
+  .glass-card a:hover {
+    border-color: var(--coral);
+  }
+
+  /* ---- Contact card special styling ---- */
+  .contact-card {
+    text-align: center;
+  }
+  .contact-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 16px;
+    background: rgba(255,107,69,0.1);
+    border: 1px solid rgba(255,107,69,0.25);
+    transition: all 0.25s;
+    margin: 20px 0 12px;
+  }
+  .contact-email:hover {
+    background: rgba(255,107,69,0.18);
+    border-color: rgba(255,107,69,0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255,107,69,0.15);
+  }
+  .contact-note {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ---- FAQ ---- */
+  .faq-item {
+    border-bottom: 1px solid var(--glass-border);
+    padding: 20px 0;
+  }
+  .faq-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .faq-item:first-child {
+    padding-top: 0;
+  }
+  .faq-q {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+  .faq-a {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ---- Privacy specific ---- */
+  .privacy-section h3 {
+    color: var(--teal);
+  }
+  .privacy-section li::before {
+    background: var(--teal);
+  }
+  .effective-date {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--text-muted);
+    border: 1px solid var(--glass-border);
+    padding: 4px 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+
+  /* ---- Footer ---- */
+  footer {
+    text-align: center;
+    padding: 48px 0;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  footer a {
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  footer a:hover {
+    color: var(--text-secondary);
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 16px;
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 600px) {
+    .glass-card { padding: 24px 20px; }
+    nav { padding: 12px 16px; }
+    .nav-links a { font-size: 12px; padding: 5px 10px; }
+    .hero { padding: 80px 0 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-canvas"></div>
+<div class="grid-overlay"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <div class="nav-logo">🍽</div>
+      <span class="nav-name">Mapbite</span>
+    </a>
+    <div class="nav-links">
+      <a href="#support">Support</a>
+      <a href="#faq">FAQ</a>
+      <a href="#privacy">Privacy</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-icon">🍽</div>
+    <h1>Welcome to <span>Mapbite</span></h1>
+    <p>Your personal food map — save restaurants, cafes, and bars. Share with your partner. Navigate with one tap.</p>
+  </section>
+
+  <!-- Support -->
+  <div id="support" class="section-anchor"></div>
+  <div class="glass-card contact-card">
+    <div class="section-label"><span class="dot"></span> Support</div>
+    <h2>Need help?</h2>
+    <p style="color: var(--text-secondary); max-width: 400px; margin: 0 auto;">We're here for you. If you have questions, found a bug, or have a feature request, reach out and we'll get back to you as soon as possible.</p>
+    <a href="mailto:YOUR_EMAIL@EMAIL.COM" class="contact-email">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polyline points="22,4 12,13 2,4"/></svg>
+      YOUR_EMAIL@EMAIL.COM
+    </a>
+    <div class="contact-note">We typically respond within 24 hours</div>
+  </div>
+
+  <!-- FAQ -->
+  <div id="faq" class="section-anchor"></div>
+  <div class="glass-card">
+    <div class="section-label"><span class="dot"></span> FAQ</div>
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <div class="faq-q">How do I save a new place?</div>
+      <div class="faq-a">Tap the "+" tab at the bottom of the app. Search for a restaurant, cafe, or bar using the search bar, or long-press on the mini map to drop a pin manually. Fill in the details and tap Save.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How do I share a list with my partner?</div>
+      <div class="faq-a">Go to the Shared tab, tap "Invite Partner", and send the invite link or code to your partner. Once they accept, you'll both see all shared lists automatically. Both of you can add, edit, and delete places freely.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Do my places sync across devices?</div>
+      <div class="faq-a">Yes! Your private places sync via iCloud automatically. Just make sure you're signed into the same Apple ID on all your devices. Shared lists also sync in real time between you and your partner.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Can I navigate to a place using Waze or Google Maps?</div>
+      <div class="faq-a">Absolutely. Open any place's detail screen and tap the Waze, Google Maps, or Apple Maps button. If Waze or Google Maps isn't installed, the app will offer to open directions in your browser instead.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Is my data private?</div>
+      <div class="faq-a">Your personal places are stored in your private iCloud account — only you can see them. Shared lists are visible only to you and your connected partner. We don't collect, sell, or share your data with third parties. See our Privacy Policy below for full details.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Can I delete my account?</div>
+      <div class="faq-a">Yes. Go to your Profile screen in the app and tap Sign Out. Your private iCloud data remains under your Apple ID's control. To delete all data, you can remove the app and its associated iCloud storage from Settings → Apple ID → iCloud → Manage Storage on your device.</div>
+    </div>
+  </div>
+
+  <!-- Privacy Policy -->
+  <div id="privacy" class="section-anchor"></div>
+  <div class="glass-card privacy-section">
+    <div class="section-label"><span class="dot" style="background: var(--teal);"></span> Legal</div>
+    <h2>Privacy Policy</h2>
+    <div class="effective-date">Effective: February 8, 2026</div>
+
+    <p>This Privacy Policy describes how Mapbite ("we", "our", or "the app") handles your information. We are committed to protecting your privacy and being transparent about our practices.</p>
+
+    <h3>1. Information We Collect</h3>
+    <p>Mapbite collects and stores the following information, all of which stays on your device and in your private iCloud account:</p>
+    <ul>
+      <li><strong>Places you save:</strong> name, address, coordinates, category, status, notes, ratings, price range, tags, and photos</li>
+      <li><strong>Account information:</strong> when you sign in with Apple, we receive your Apple User ID and, optionally, your name and email address (only if you choose to share them). This is used solely to enable sharing features.</li>
+      <li><strong>Shared list data:</strong> places added to shared lists are visible to you and your connected partner(s) via Apple's CloudKit sharing infrastructure.</li>
+    </ul>
+
+    <h3>2. Information We Do NOT Collect</h3>
+    <ul>
+      <li>We do not collect analytics or usage data</li>
+      <li>We do not use third-party tracking or advertising SDKs</li>
+      <li>We do not collect your precise location in the background — location is only accessed while you use the app, to show your position on the map and search for nearby places</li>
+      <li>We do not sell, rent, or share your personal data with any third parties</li>
+    </ul>
+
+    <h3>3. Where Your Data Is Stored</h3>
+    <p>All your data is stored locally on your device and in your personal iCloud account using Apple's CloudKit technology. We do not operate any external servers. Your data is protected by Apple's iCloud security and encryption.</p>
+
+    <h3>4. Shared Lists</h3>
+    <p>When you create a shared list and invite a partner, the places in that list become visible to both participants. This is handled entirely through Apple's CloudKit sharing framework. You can disconnect from a partner or delete a shared list at any time.</p>
+
+    <h3>5. Sign in with Apple</h3>
+    <p>Mapbite uses Sign in with Apple for authentication. Apple may provide us with your name and email address during sign-in, depending on your choices. You can use Apple's "Hide My Email" feature to keep your email address private. We use this information only to identify your account for sharing features.</p>
+
+    <h3>6. Photos</h3>
+    <p>Photos you add to places are stored in your iCloud data associated with Mapbite. Photos in shared lists are visible to the partner you share with. We do not access your full photo library — only photos you explicitly select or capture within the app.</p>
+
+    <h3>7. Location Data</h3>
+    <p>Mapbite requests "When In Use" location permission to show your position on the map and to help you find nearby places. Your location is never stored, transmitted to external servers, or shared with third parties. If you deny location access, the app will still work — you can search for and save places manually.</p>
+
+    <h3>8. Data Deletion</h3>
+    <p>You can delete individual places, shared lists, or your entire account at any time from within the app. To remove all Mapbite data from iCloud, go to your device Settings → Apple ID → iCloud → Manage Storage → Mapbite → Delete Data.</p>
+
+    <h3>9. Children's Privacy</h3>
+    <p>Mapbite is not directed at children under 13. We do not knowingly collect information from children under 13.</p>
+
+    <h3>10. Changes to This Policy</h3>
+    <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated effective date. Continued use of the app after changes constitutes acceptance of the updated policy.</p>
+
+    <h3>11. Contact</h3>
+    <p>If you have questions about this Privacy Policy or your data, please contact us at <a href="mailto:YOUR_EMAIL@EMAIL.COM">YOUR_EMAIL@EMAIL.COM</a>.</p>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="#support">Support</a>
+      <a href="#faq">FAQ</a>
+      <a href="#privacy">Privacy Policy</a>
+    </div>
+    <p>© 2026 Mapbite. All rights reserved.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
